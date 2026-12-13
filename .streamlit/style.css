@@ -64,38 +64,62 @@
 }
 
 /* Form styling */
-form {
-    background: var(--ballymore-light-gray);
-    padding: 1.5rem;
-    border-radius: 10px;
-    border: 1px solid #e8e8e8;
-}
-
+form,
 [data-testid="stForm"] {
-    background: var(--ballymore-light-gray);
+    background: #f7f5ee !important;
     padding: 1.5rem !important;
-    border-radius: 10px !important;
-    border: 1px solid #e8e8e8 !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #cfc6ab !important;
+    box-shadow: 0 2px 8px rgba(23, 23, 23, 0.06) !important;
 }
 
-/* Improved input styling */
+/* Improved input box styling (target outer widget containers for full, unbroken borders) */
+[data-testid="stTextInputRootElement"],
+[data-testid="stTextAreaRootElement"],
+[data-testid="stNumberInputContainer"],
+[data-testid="stSelectbox"] div:has(> [role="combobox"]) {
+    background-color: var(--ballymore-surface) !important;
+    border: 1.5px solid #9e9682 !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 1px 2px rgba(23, 23, 23, 0.04), 0 1px 2px rgba(23, 23, 23, 0.04) !important;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+[data-testid="stTextInputRootElement"]:hover,
+[data-testid="stTextAreaRootElement"]:hover,
+[data-testid="stNumberInputContainer"]:hover,
+[data-testid="stSelectbox"] div:has(> [role="combobox"]):hover {
+    border-color: var(--ballymore-gold-dark) !important;
+}
+
+[data-testid="stTextInputRootElement"]:focus-within,
+[data-testid="stTextAreaRootElement"]:focus-within,
+[data-testid="stNumberInputContainer"]:focus-within,
+[data-testid="stSelectbox"] div:has(> [role="combobox"]):focus-within {
+    border-color: var(--ballymore-gold-dark) !important;
+    box-shadow: 0 0 0 3px rgba(255, 211, 0, 0.28) !important;
+}
+
+/* Keep inner input elements borderless so they sit cleanly inside the outer box */
 [data-testid="stTextInput"] input,
 [data-testid="stTextArea"] textarea,
 [data-testid="stSelectbox"] [role="combobox"],
 [data-testid="stNumberInput"] input {
-    border: 2px solid #d0d0d0 !important;
-    border-radius: 8px !important;
-    padding: 10px 12px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0.5rem 0.75rem !important;
     font-size: 0.95rem !important;
-    transition: border-color 160ms ease;
 }
 
 [data-testid="stTextInput"] input:focus,
 [data-testid="stTextArea"] textarea:focus,
 [data-testid="stSelectbox"] [role="combobox"]:focus,
 [data-testid="stNumberInput"] input:focus {
-    border-color: var(--ballymore-gold) !important;
-    box-shadow: 0 0 0 3px rgba(255, 211, 0, 0.1) !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
 }
 
 /* Label styling */
@@ -146,6 +170,32 @@ div[data-testid="stForm"] button:active {
     transform: translateY(0);
 }
 
+/* Keep icon buttons inside input boxes flush with the outer input border */
+[data-testid="stTextInputRootElement"] button,
+[data-testid="stTextInputRootElement"] button:hover,
+[data-testid="stTextInputRootElement"] button:active,
+[data-testid="stSelectbox"] div:has(> [role="combobox"]) button,
+[data-testid="stSelectbox"] div:has(> [role="combobox"]) button:hover,
+[data-testid="stSelectbox"] div:has(> [role="combobox"]) button:active,
+[data-testid="stNumberInputContainer"] button,
+[data-testid="stNumberInputContainer"] button:hover,
+[data-testid="stNumberInputContainer"] button:active {
+    min-height: 100% !important;
+    height: 100% !important;
+    padding: 0 0.75rem !important;
+    border: none !important;
+    border-left: 1.5px solid #9e9682 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+[data-testid="stTextInputRootElement"]:focus-within button,
+[data-testid="stSelectbox"] div:has(> [role="combobox"]):focus-within button,
+[data-testid="stNumberInputContainer"]:focus-within button {
+    border-left-color: var(--ballymore-gold-dark) !important;
+}
+
 /* Secondary button variant */
 .stButton > button[aria-label*="Logout"],
 .stButton > button:nth-child(2) {
@@ -172,9 +222,9 @@ div[data-testid="stForm"] button:active {
 [data-testid="stMetric"] {
     padding: 1.25rem;
     background: var(--ballymore-gold-soft);
-    border: 1px solid #ead98a;
+    border: 1.5px solid #d9c56b;
     border-radius: 10px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 [data-testid="stMetricLabel"],
@@ -227,10 +277,10 @@ div[data-testid="stForm"] button:active {
 
 /* Tables */
 [data-testid="stDataFrame"] {
-    border: 1px solid var(--ballymore-border);
+    border: 1.5px solid #cfc6ab;
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 /* Dividers */

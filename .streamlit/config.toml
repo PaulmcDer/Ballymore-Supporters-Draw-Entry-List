@@ -1,2 +1,4 @@
 [theme]
 base = "light"
+borderColor = "#cfc6ab"
+showWidgetBorder = true
